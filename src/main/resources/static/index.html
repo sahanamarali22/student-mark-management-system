@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Marks | Academic Performance Hub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark app-nav">
+  <div class="container"><a class="navbar-brand fw-bold" href="#">🎓 MarkWise</a><span class="navbar-text text-white-50">Student Performance Management</span></div>
+</nav>
+<main class="container py-4">
+  <section class="hero mb-4">
+    <div><p class="eyebrow mb-2">ACADEMIC OVERVIEW</p><h1 class="h2 fw-bold mb-2">Student Mark Management</h1><p class="mb-0 text-secondary">Manage results, discover performance trends and identify top scorers.</p></div>
+    <button class="btn btn-light fw-semibold" id="addNewBtn">＋ Add student mark</button>
+  </section>
+  <div id="alertArea"></div>
+  <section class="row g-3 mb-4" id="stats">
+    <div class="col-6 col-lg-3"><div class="stat-card"><span>Total records</span><strong id="totalCount">0</strong><small>Exam entries</small></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><span>Average marks</span><strong id="averageMarks">0%</strong><small>Across all records</small></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><span>Distinctions</span><strong id="distinctionCount">0</strong><small>Marks 75 and above</small></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><span>Pass rate</span><strong id="passRate">0%</strong><small>Marks 35 and above</small></div></div>
+  </section>
+
+  <section class="panel mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><div><h2 class="h5 fw-bold mb-1">Student records</h2><p class="text-secondary small mb-0">Create, edit, search and manage examination marks.</p></div><button class="btn btn-outline-primary btn-sm" id="exportBtn">Export CSV ↓</button></div>
+    <div class="row g-2 mb-3">
+      <div class="col-md-5"><input class="form-control" id="searchInput" placeholder="Search student or subject..."></div>
+      <div class="col-md-3"><select class="form-select" id="gradeFilter"><option value="">All performance levels</option><option value="Distinction">Distinction (75–100)</option><option value="First Class">First Class (60–74)</option><option value="Second Class">Second Class (50–59)</option><option value="Pass">Pass (35–49)</option><option value="Needs Improvement">Needs Improvement (0–34)</option></select></div>
+      <div class="col-md-4"><button class="btn btn-outline-secondary w-100" id="resetFilters">Clear filters</button></div>
+    </div>
+    <div class="table-responsive"><table class="table align-middle">
+      <thead><tr><th>ID</th><th>Student</th><th>Subject</th><th>Marks</th><th>Grade</th><th>Exam date</th><th>Actions</th></tr></thead>
+      <tbody id="marksTable"><tr><td colspan="7" class="text-center text-secondary py-4">Loading records...</td></tr></tbody>
+    </table></div>
+    <div class="small text-secondary" id="recordCount">0 records</div>
+  </section>
+
+  <section class="panel">
+    <div class="mb-3"><h2 class="h5 fw-bold mb-1">Performance reports</h2><p class="text-secondary small mb-0">Run the required REST API report filters.</p></div>
+    <div class="row g-3">
+      <div class="col-md-4"><label class="form-label">Minimum marks</label><div class="input-group"><input type="number" min="0" max="100" class="form-control" id="thresholdInput" placeholder="e.g. 60"><button class="btn btn-primary" id="thresholdBtn">Find</button></div></div>
+      <div class="col-md-4"><label class="form-label">Subject-wise report</label><div class="input-group"><input class="form-control" id="subjectInput" placeholder="e.g. Java"><button class="btn btn-primary" id="subjectBtn">Find</button></div></div>
+      <div class="col-md-4"><label class="form-label">Top scorers</label><div class="input-group"><input type="number" min="1" max="100" class="form-control" id="topInput" value="5"><button class="btn btn-primary" id="topBtn">Show top</button></div></div>
+    </div>
+    <div id="reportHeading" class="fw-semibold mt-4 mb-2"></div>
+    <div class="table-responsive"><table class="table table-sm"><tbody id="reportTable"><tr><td class="text-secondary">Choose a report above to view results.</td></tr></tbody></table></div>
+    <button class="btn btn-link btn-sm px-0" id="showAllBtn">Back to all student records</button>
+  </section>
+  <footer class="text-center text-secondary small py-4">MarkWise · Built with Spring Boot, H2, Bootstrap 5 and JavaScript</footer>
+</main>
+
+<div class="modal fade" id="markModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <div class="modal-header"><div><h5 class="modal-title fw-bold" id="modalTitle">Add student mark</h5><small class="text-secondary">Enter the examination details below.</small></div><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+  <form id="markForm"><div class="modal-body">
+    <input type="hidden" id="studentId">
+    <div class="mb-3"><label class="form-label">Student name</label><input class="form-control" id="studentName" maxlength="100" required placeholder="Enter full name"></div>
+    <div class="mb-3"><label class="form-label">Subject</label><input class="form-control" id="subject" maxlength="50" required placeholder="e.g. Java Programming"></div>
+    <div class="row g-3"><div class="col-6"><label class="form-label">Marks (0–100)</label><input type="number" class="form-control" id="marks" min="0" max="100" required></div><div class="col-6"><label class="form-label">Exam date</label><input type="date" class="form-control" id="examDate" required></div></div>
+    <div class="form-text mt-2">Grade is calculated automatically from marks.</div>
+  </div><div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" type="submit" id="saveBtn">Save record</button></div></form>
+</div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body></html>

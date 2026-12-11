@@ -1,5 +1,9 @@
 # Student Mark Management System
 
+https://studentmarksmanegment-production-8dcf0ad1.up.railway.app/
+
+
+
 A full-stack mini-project using Java 17, Spring Boot, Spring Data JPA, H2 Database, HTML5, Bootstrap 5 and Vanilla JavaScript.
 
 ## Features

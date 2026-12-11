@@ -111,3 +111,26 @@ SELECT * FROM STUDENT_MARKS;
 - Test all three reports.
 - Verify rows using `SELECT * FROM STUDENT_MARKS;` in the H2 console.
 - Capture screenshots of the dashboard, reports, API responses and H2 table.
+
+
+
+OUTPUT:
+
+<img width="1366" height="733" alt="op1" src="https://github.com/user-attachments/assets/1683aeb3-fffd-4813-9e7c-bcd54ed4aca7" />
+
+
+<img width="1039" height="489" alt="op2" src="https://github.com/user-attachments/assets/a2d55938-39ec-4cc5-8273-51bcabb232a6" />
+
+
+
+<img width="1057" height="603" alt="op3" src="https://github.com/user-attachments/assets/fe9069e9-0d47-4947-a2ff-39da6bbe9695" />
+
+
+<img width="1361" height="654" alt="op4" src="https://github.com/user-attachments/assets/fe7a5e31-c686-4309-9b70-8c4a3a5ddbb8" />
+
+
+
+<img width="1351" height="648" alt="op5" src="https://github.com/user-attachments/assets/fded408b-0847-47f7-8922-71e42a139b5e" />
+
+
+
